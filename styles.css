@@ -325,7 +325,7 @@ input {
 .current-weather {
   position: absolute;
   z-index: 2;
-  inset: 29% clamp(20px, 5vw, 72px) 18%;
+  inset: 62% clamp(20px, 5vw, 72px) 12%;
   display: flex;
   align-items: center;
   justify-content: space-between;
