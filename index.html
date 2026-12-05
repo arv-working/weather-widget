@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta
+      name="description"
+      content="Погода в вашем городе и прогноз на ближайшие два дня."
+    />
+    <title>Погода рядом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="weather-app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Погода рядом — на главную">
+          <span class="brand-mark" aria-hidden="true">A/</span>
+          <span>АТМОСФЕРА<span class="brand-light"> / ПОГОДА</span></span>
+        </a>
+        <nav class="editorial-nav" aria-label="Разделы">
+          <a href="#weather-content">СЕЙЧАС</a>
+          <a href="#forecast-section">ПРОГНОЗ</a>
+        </nav>
+        <span class="topbar-note"><span class="live-dot"></span> В ЭФИРЕ</span>
+        <form class="search" id="search-form" role="search">
+          <label class="sr-only" for="city-input">Название города</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+            <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            placeholder="НАЙТИ ГОРОД"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="search-button" aria-label="Найти город">
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </header>
+
+      <section class="weather-layout" id="weather-content" aria-label="Погода">
+        <article class="current-card">
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="hero-index">WEATHER STUDY <span>№ 01 / LIVE REPORT</span></p>
+
+          <div class="current-top">
+            <div>
+              <p class="card-label">ТЕКУЩИЕ УСЛОВИЯ</p>
+              <h2 class="city-name" id="city-name">Москва</h2>
+              <p class="current-date" id="current-date"></p>
+            </div>
+            <span class="timezone-badge" id="timezone-badge">МЕСТНОЕ ВРЕМЯ</span>
+          </div>
+
+          <h1 class="hero-title" id="page-title">ПОГОДА<br /><span>В ДВИЖЕНИИ</span></h1>
+
+          <div class="current-weather">
+            <div class="temperature-block">
+              <p class="temperature" id="temperature">—<span>°</span></p>
+              <p class="condition" id="condition">Загружаем погоду…</p>
+              <p class="feels-like" id="feels-like"></p>
+            </div>
+            <div class="weather-scene weather-sun" id="weather-scene" aria-hidden="true">
+              <div class="scene-sun"></div>
+              <div class="scene-cloud"></div>
+              <div class="scene-rain"><i></i><i></i><i></i></div>
+              <div class="scene-snow"><i>✳</i><i>✳</i><i>✳</i></div>
+              <div class="scene-lightning"></div>
+              <div class="scene-fog"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <p class="hero-side-note">СЕГОДНЯ<br />И ЗДЕСЬ</p>
+
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-icon humidity-icon" aria-hidden="true">◉</span>
+              <div>
+                <p class="metric-label">Влажность</p>
+                <p class="metric-value" id="humidity">—</p>
+              </div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-icon wind-icon" aria-hidden="true">≋</span>
+              <div>
+                <p class="metric-label">Ветер</p>
+                <p class="metric-value" id="wind">—</p>
+              </div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-icon rain-icon" aria-hidden="true">⌁</span>
+              <div>
+                <p class="metric-label">Осадки</p>
+                <p class="metric-value" id="precipitation">—</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="forecast-section" id="forecast-section">
+        <aside class="forecast-card">
+          <div class="forecast-heading">
+            <div>
+              <p class="card-label">СЛЕДУЮЩИЕ 72 ЧАСА</p>
+              <h2>Ритм погоды</h2>
+            </div>
+            <span class="forecast-range">3 ДНЯ</span>
+          </div>
+          <div class="forecast-list" id="forecast-list">
+            <div class="forecast-placeholder">Прогноз появится здесь</div>
+          </div>
+          <p class="forecast-note">Прогноз на сегодня и два следующих дня · Open-Meteo</p>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>ПОД НЕБОМ — КАЖДЫЙ ДЕНЬ</span>
+        <span>WEATHER INDEX / 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>
